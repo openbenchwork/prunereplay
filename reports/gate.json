@@ -1,0 +1,204 @@
+{
+  "all_success_passed": true,
+  "criteria": [
+    {
+      "description": "Import 256 complete 50-epoch curves from each of 8 named LCBench tasks (Australian, Fashion-MNIST, adult, credit-g, vehicle, segment, phoneme, bank-marketing) from SHA-256-pinned SyneTune assets.",
+      "id": "S1",
+      "observed": {
+        "all_curves_complete": true,
+        "curves": 2048,
+        "epochs_per_curve": 50,
+        "extra_tasks": [],
+        "manifest_sha256_verified": true,
+        "observations": 102400,
+        "per_task_256x50": true,
+        "tasks": 8
+      },
+      "passed": true,
+      "threshold": "curves==2048, observations==102400, tasks==8, 50 epochs each, all complete"
+    },
+    {
+      "description": "Match direct Optuna 5.1.0 Trial.report()/should_prune() on 400 independent sequential replay scenarios across MedianPruner, PercentilePruner, ThresholdPruner and NopPruner.",
+      "id": "S2",
+      "observed": {
+        "all_four_pruners_100_scenarios_each": true,
+        "decision_mismatches": 0,
+        "decisions_compared": 281947,
+        "independent_scenarios": 400,
+        "pinned_optuna": "5.1.0",
+        "pruners_present": [
+          "MedianPruner",
+          "NopPruner",
+          "PercentilePruner",
+          "ThresholdPruner"
+        ],
+        "structural_mismatches": 0,
+        "top_level_fields_consistent": true
+      },
+      "passed": true,
+      "threshold": "independent_scenarios==400, decision_mismatches==0, structural_mismatches==0"
+    },
+    {
+      "description": "Evaluate 24 predefined policy configs x 8 LCBench tasks x 10 deterministic trial orders = 1,920 complete scenario reports.",
+      "id": "S3",
+      "observed": {
+        "expected_scenarios": 1920,
+        "invalid_records": 0,
+        "missing": 0,
+        "policies": 24,
+        "policies_match_predefined_24": true,
+        "scenarios": 1920,
+        "tasks": 8,
+        "tasks_match_named_8": true
+      },
+      "passed": true,
+      "threshold": "scenarios==1920, missing==0"
+    },
+    {
+      "description": "Select a policy per task using only orders 0-4; on held-out orders 5-9, in >=4 of 8 tasks the selected policy saves >=15% measured training time with median final validation-accuracy regret <=0.5 pp.",
+      "id": "S4",
+      "observed": {
+        "holdout_orders": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "matches_checked_in_validation_report": true,
+        "max_regret_pp": 0.5,
+        "min_required": 4,
+        "min_savings": 0.15,
+        "per_task": {
+          "Australian": {
+            "holdout_median_regret_pp": 0.0,
+            "holdout_median_savings": 0.741478,
+            "qualifying": true,
+            "selected_config": "median_s5_w5"
+          },
+          "Fashion-MNIST": {
+            "holdout_median_regret_pp": 0.0,
+            "holdout_median_savings": 0.79629,
+            "qualifying": true,
+            "selected_config": "median_s5_w5"
+          },
+          "adult": {
+            "holdout_median_regret_pp": 0.379631,
+            "holdout_median_savings": 0.48455,
+            "qualifying": true,
+            "selected_config": "pct40_s10_w10_n5"
+          },
+          "bank-marketing": {
+            "holdout_median_regret_pp": 0.0,
+            "holdout_median_savings": 0.746918,
+            "qualifying": true,
+            "selected_config": "pct10_s10_w10"
+          },
+          "credit-g": {
+            "holdout_median_regret_pp": 0.0,
+            "holdout_median_savings": 0.661588,
+            "qualifying": true,
+            "selected_config": "pct25_s20_w5_i5"
+          },
+          "phoneme": {
+            "holdout_median_regret_pp": 0.0,
+            "holdout_median_savings": 0.698912,
+            "qualifying": true,
+            "selected_config": "pct10_s10_w10"
+          },
+          "segment": {
+            "holdout_median_regret_pp": 0.0,
+            "holdout_median_savings": 0.819584,
+            "qualifying": true,
+            "selected_config": "median_s5_w5"
+          },
+          "vehicle": {
+            "holdout_median_regret_pp": 0.0,
+            "holdout_median_savings": 0.820785,
+            "qualifying": true,
+            "selected_config": "median_s5_w5"
+          }
+        },
+        "qualifying_tasks": 8,
+        "selection_orders": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "tasks_total": 8
+      },
+      "passed": true,
+      "threshold": "qualifying_tasks>=4 of 8"
+    },
+    {
+      "description": "Flag all 100 artificially censored studies as lacking complete counterfactual evidence; issue zero unconditional guarantees for censored outcomes.",
+      "id": "S5",
+      "observed": {
+        "flagged": 100,
+        "studies": 100,
+        "top_level_fields_consistent": true,
+        "unconditional_guarantees": 0,
+        "unqualified_recommendations": 0
+      },
+      "passed": true,
+      "threshold": "flagged==100, unconditional_guarantees==0, unqualified_recommendations==0"
+    }
+  ],
+  "gate_passed": true,
+  "gate_protocol": "pre-registered GATE.md (verbatim from batch-07-selected.md)",
+  "kill_criteria": [
+    {
+      "description": "Any mismatch with the direct Optuna decision oracle.",
+      "id": "K1",
+      "observed": {
+        "decision_mismatches": 0,
+        "scenarios": 400,
+        "structural_mismatches": 0
+      },
+      "triggered": false
+    },
+    {
+      "description": "Fewer than 4 of 8 tasks have a qualifying policy on held-out orders.",
+      "id": "K2",
+      "observed": {
+        "qualifying_tasks": 8,
+        "required": 4
+      },
+      "triggered": false
+    },
+    {
+      "description": "Incomplete LCBench dataset coverage (or unverified assets).",
+      "id": "K3",
+      "observed": {
+        "all_curves_complete": true,
+        "curves": 2048,
+        "manifest_sha256_verified": true,
+        "observations": 102400,
+        "tasks": 8
+      },
+      "triggered": false
+    },
+    {
+      "description": "Any unconditional recommendation based on censored outcomes.",
+      "id": "K4",
+      "observed": {
+        "unconditional_guarantees": 0,
+        "unqualified_recommendations": 0
+      },
+      "triggered": false
+    }
+  ],
+  "kill_triggered": false,
+  "pinned_optuna": "5.1.0",
+  "project": "prunereplay",
+  "report_digests_sha256": {
+    "censoring.json": "7f9b3232919d9f595ea49e4588b14af355fdfa61552c131cffbce7630c8d2eb4",
+    "dataset.json": "2bd8423aa3aaaa6f140b53924a5e8e1991627e7a7c40b5d3757eebc978155228",
+    "oracle.json": "38af4b92d70c9fe624dbf7c3e0b96ac73f12a59930270096c659370648634715",
+    "sweep.json": "9383ef769a82d1ceaa56742a7f63edb0ca67d1d53ba83d2fc2a6495db3c981ad",
+    "validation.json": "aff074ae6c65b6a2554d698a579a76eb50cfb70e68c9833698d8ddeb87b10707"
+  },
+  "version": "0.1.0"
+}

@@ -1,0 +1,353 @@
+{
+  "holdout_orders": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "max_regret_pp": 0.5,
+  "min_savings": 0.15,
+  "pinned_optuna": "5.1.0",
+  "qualifying_tasks": 8,
+  "selection_orders": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "selection_rule": "On selection orders 0-4 only, keep configs with median savings >= 15% and median regret <= 0.5 pp; pick lowest median regret (ties: higher savings, then config id). Validate selected config on held-out orders 5-9; task qualifies when held-out median savings >= 15% and median regret <= 0.5 pp.",
+  "source_sweep_digest_sha256": "2c922b450c4d20fce6e2808d1bdacb5fbbc2f3894b13a4702cf71b6c3ef18540",
+  "tasks": {
+    "Australian": {
+      "eligible_configs_on_selection_orders": 19,
+      "holdout_metrics": {
+        "median_regret_pp": 0.0,
+        "median_savings": 0.741478,
+        "regret_pp_by_order": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "savings_by_order": [
+          0.772822,
+          0.741478,
+          0.76823,
+          0.726215,
+          0.703959
+        ]
+      },
+      "qualifying": true,
+      "selected_config": "median_s5_w5",
+      "selection_metrics": {
+        "median_regret_pp": 0.0,
+        "median_savings": 0.747523,
+        "regret_pp_by_order": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "savings_by_order": [
+          0.692625,
+          0.747523,
+          0.758348,
+          0.754718,
+          0.744407
+        ]
+      }
+    },
+    "Fashion-MNIST": {
+      "eligible_configs_on_selection_orders": 16,
+      "holdout_metrics": {
+        "median_regret_pp": 0.0,
+        "median_savings": 0.79629,
+        "regret_pp_by_order": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "savings_by_order": [
+          0.82566,
+          0.794526,
+          0.811243,
+          0.79629,
+          0.760473
+        ]
+      },
+      "qualifying": true,
+      "selected_config": "median_s5_w5",
+      "selection_metrics": {
+        "median_regret_pp": 0.0,
+        "median_savings": 0.821727,
+        "regret_pp_by_order": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "savings_by_order": [
+          0.795729,
+          0.821727,
+          0.829973,
+          0.844287,
+          0.815556
+        ]
+      }
+    },
+    "adult": {
+      "eligible_configs_on_selection_orders": 13,
+      "holdout_metrics": {
+        "median_regret_pp": 0.379631,
+        "median_savings": 0.48455,
+        "regret_pp_by_order": [
+          0.0,
+          0.379631,
+          0.379631,
+          0.0,
+          0.379631
+        ],
+        "savings_by_order": [
+          0.431587,
+          0.48455,
+          0.534814,
+          0.421804,
+          0.571409
+        ]
+      },
+      "qualifying": true,
+      "selected_config": "pct40_s10_w10_n5",
+      "selection_metrics": {
+        "median_regret_pp": 0.0,
+        "median_savings": 0.424351,
+        "regret_pp_by_order": [
+          0.0,
+          0.0,
+          0.379631,
+          0.0,
+          0.0
+        ],
+        "savings_by_order": [
+          0.396932,
+          0.424351,
+          0.438988,
+          0.419074,
+          0.462194
+        ]
+      }
+    },
+    "bank-marketing": {
+      "eligible_configs_on_selection_orders": 16,
+      "holdout_metrics": {
+        "median_regret_pp": 0.0,
+        "median_savings": 0.746918,
+        "regret_pp_by_order": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "savings_by_order": [
+          0.678019,
+          0.728481,
+          0.746918,
+          0.754913,
+          0.750975
+        ]
+      },
+      "qualifying": true,
+      "selected_config": "pct10_s10_w10",
+      "selection_metrics": {
+        "median_regret_pp": 0.0,
+        "median_savings": 0.752856,
+        "regret_pp_by_order": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "savings_by_order": [
+          0.756656,
+          0.752856,
+          0.612823,
+          0.729876,
+          0.761917
+        ]
+      }
+    },
+    "credit-g": {
+      "eligible_configs_on_selection_orders": 19,
+      "holdout_metrics": {
+        "median_regret_pp": 0.0,
+        "median_savings": 0.661588,
+        "regret_pp_by_order": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "savings_by_order": [
+          0.661588,
+          0.653349,
+          0.657135,
+          0.670664,
+          0.716851
+        ]
+      },
+      "qualifying": true,
+      "selected_config": "pct25_s20_w5_i5",
+      "selection_metrics": {
+        "median_regret_pp": 0.0,
+        "median_savings": 0.66999,
+        "regret_pp_by_order": [
+          0.0,
+          0.0,
+          0.0,
+          0.450447,
+          0.450447
+        ],
+        "savings_by_order": [
+          0.66999,
+          0.62423,
+          0.669692,
+          0.690951,
+          0.683756
+        ]
+      }
+    },
+    "phoneme": {
+      "eligible_configs_on_selection_orders": 16,
+      "holdout_metrics": {
+        "median_regret_pp": 0.0,
+        "median_savings": 0.698912,
+        "regret_pp_by_order": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "savings_by_order": [
+          0.703404,
+          0.698912,
+          0.696893,
+          0.667036,
+          0.708111
+        ]
+      },
+      "qualifying": true,
+      "selected_config": "pct10_s10_w10",
+      "selection_metrics": {
+        "median_regret_pp": 0.0,
+        "median_savings": 0.665983,
+        "regret_pp_by_order": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "savings_by_order": [
+          0.691663,
+          0.649791,
+          0.618753,
+          0.665983,
+          0.726141
+        ]
+      }
+    },
+    "segment": {
+      "eligible_configs_on_selection_orders": 23,
+      "holdout_metrics": {
+        "median_regret_pp": 0.0,
+        "median_savings": 0.819584,
+        "regret_pp_by_order": [
+          0.587082,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "savings_by_order": [
+          0.844168,
+          0.791881,
+          0.819584,
+          0.84641,
+          0.796576
+        ]
+      },
+      "qualifying": true,
+      "selected_config": "median_s5_w5",
+      "selection_metrics": {
+        "median_regret_pp": 0.0,
+        "median_savings": 0.798975,
+        "regret_pp_by_order": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "savings_by_order": [
+          0.743113,
+          0.798975,
+          0.815035,
+          0.772393,
+          0.827854
+        ]
+      }
+    },
+    "vehicle": {
+      "eligible_configs_on_selection_orders": 22,
+      "holdout_metrics": {
+        "median_regret_pp": 0.0,
+        "median_savings": 0.820785,
+        "regret_pp_by_order": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "savings_by_order": [
+          0.834929,
+          0.752276,
+          0.848647,
+          0.820785,
+          0.808729
+        ]
+      },
+      "qualifying": true,
+      "selected_config": "median_s5_w5",
+      "selection_metrics": {
+        "median_regret_pp": 0.0,
+        "median_savings": 0.822053,
+        "regret_pp_by_order": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "savings_by_order": [
+          0.741771,
+          0.822064,
+          0.83259,
+          0.822053,
+          0.753259
+        ]
+      }
+    }
+  },
+  "tasks_total": 8
+}

@@ -1,0 +1,69 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.11.32"
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install pinned dependencies
+        run: uv sync --extra dev --frozen
+      - name: Lint
+        run: uv run ruff check .
+      - name: Offline tests
+        run: uv run pytest -m "not live"
+      - name: Recompute gate from checked-in evidence
+        run: uv run python experiments/check_gate.py
+      - name: Verify gate.json freshness
+        run: git diff --exit-code reports/gate.json
+      - name: Build package
+        run: uv build
+
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: offline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.11.32"
+          python-version: "3.12"
+          enable-cache: true
+      - name: Restore pinned LCBench cache
+        id: lcbench-cache
+        uses: actions/cache@v4
+        with:
+          path: .runtime/lcbench_synetune
+          key: lcbench-synetune-995af6f66f6036c038191cd9ee7e7ce844440922-fbbea3f237479c1ca59c6814230a34f65ce1697d25b2ba6e520fe5f6c6312f98
+      - name: Install pinned dependencies
+        run: uv sync --extra dev --frozen
+      - name: Fetch/verify pinned LCBench assets (bounded 98 MB download on cache miss)
+        run: uv run python experiments/fetch_lcbench.py
+      - name: Rebuild all reports from real assets
+        run: uv run python experiments/build_reports.py --download --workers 4
+      - name: Recompute gate
+        run: uv run python experiments/check_gate.py
+      - name: Render findings
+        run: uv run python experiments/render_findings.py
+      - name: Verify checked-in reports are fully reproducible
+        run: git diff --exit-code reports/
+      - name: Live tests over real LCBench curves
+        run: uv run pytest -m live
+      - name: Full test suite
+        run: uv run pytest
+      - name: Build package
+        run: uv build

@@ -1,0 +1,187 @@
+{
+  "curves": 2048,
+  "dataset": "SyneTune LCBench blackbox-repository representation",
+  "dataset_file_sha256": "fbbea3f237479c1ca59c6814230a34f65ce1697d25b2ba6e520fe5f6c6312f98",
+  "epochs_per_curve": 50,
+  "manifest": {
+    "configspace.json": {
+      "sha256": "66d186073a483ee5aa9110e46b7ab90bc31acc7ee2492247fd3a1a790ca59654",
+      "size": 1051,
+      "url": "https://huggingface.co/datasets/synetune/blackbox-repository/resolve/995af6f66f6036c038191cd9ee7e7ce844440922/lcbench/configspace.json",
+      "verified": true
+    },
+    "fidelities_values.npy": {
+      "sha256": "d57242b769a0b7675d8ee144d2ef055612d821dccdaa05eba6387da354f6c307",
+      "size": 528,
+      "url": "https://huggingface.co/datasets/synetune/blackbox-repository/resolve/995af6f66f6036c038191cd9ee7e7ce844440922/lcbench/fidelities_values.npy",
+      "verified": true
+    },
+    "fidelityspace.json": {
+      "sha256": "b8e08d1321b42bd222b88c9f81edc06e3d46cfc582630cf0fce6ed278f4f5ac6",
+      "size": 128,
+      "url": "https://huggingface.co/datasets/synetune/blackbox-repository/resolve/995af6f66f6036c038191cd9ee7e7ce844440922/lcbench/fidelityspace.json",
+      "verified": true
+    },
+    "hyperparameters.parquet": {
+      "sha256": "5df235a9b0699134fc10bad0f12c120020267ac255d8f2b80b0fba379abd4db1",
+      "size": 71522,
+      "url": "https://huggingface.co/datasets/synetune/blackbox-repository/resolve/995af6f66f6036c038191cd9ee7e7ce844440922/lcbench/hyperparameters.parquet",
+      "verified": true
+    },
+    "metadata.json": {
+      "sha256": "2bbd2db4ffcdc9c90a26027c935b420f80865abf8779dd7638096d5b9bd3c505",
+      "size": 751,
+      "url": "https://huggingface.co/datasets/synetune/blackbox-repository/resolve/995af6f66f6036c038191cd9ee7e7ce844440922/lcbench/metadata.json",
+      "verified": true
+    },
+    "objectives_evaluations.npy": {
+      "sha256": "fbbea3f237479c1ca59c6814230a34f65ce1697d25b2ba6e520fe5f6c6312f98",
+      "size": 98000128,
+      "url": "https://huggingface.co/datasets/synetune/blackbox-repository/resolve/995af6f66f6036c038191cd9ee7e7ce844440922/lcbench/objectives_evaluations.npy",
+      "verified": true
+    }
+  },
+  "observations": 102400,
+  "per_task": {
+    "Australian": {
+      "complete": true,
+      "curve_index_first": 0,
+      "curve_index_last": 255,
+      "curves": 256,
+      "epochs": 50,
+      "final_val_accuracy_best": 90.84967,
+      "final_val_accuracy_max": 90.84967,
+      "final_val_accuracy_min": 36.601307,
+      "full_time_max_s": 509.182281,
+      "full_time_median_s": 45.864241,
+      "full_time_min_s": 36.444614,
+      "full_time_total_s": 18900.414772,
+      "observations": 12800
+    },
+    "Fashion-MNIST": {
+      "complete": true,
+      "curve_index_first": 0,
+      "curve_index_last": 255,
+      "curves": 256,
+      "epochs": 50,
+      "final_val_accuracy_best": 89.281563,
+      "final_val_accuracy_max": 89.281563,
+      "final_val_accuracy_min": 47.596588,
+      "full_time_max_s": 3334.951172,
+      "full_time_median_s": 849.449219,
+      "full_time_min_s": 190.304932,
+      "full_time_total_s": 196129.516418,
+      "observations": 12800
+    },
+    "adult": {
+      "complete": true,
+      "curve_index_first": 0,
+      "curve_index_last": 255,
+      "curves": 256,
+      "epochs": 50,
+      "final_val_accuracy_best": 82.120369,
+      "final_val_accuracy_max": 82.120369,
+      "final_val_accuracy_min": 28.194445,
+      "full_time_max_s": 3311.137451,
+      "full_time_median_s": 108.6926,
+      "full_time_min_s": 73.580307,
+      "full_time_total_s": 42853.346352,
+      "observations": 12800
+    },
+    "bank-marketing": {
+      "complete": true,
+      "curve_index_first": 0,
+      "curve_index_last": 255,
+      "curves": 256,
+      "epochs": 50,
+      "final_val_accuracy_best": 88.606583,
+      "final_val_accuracy_max": 88.606583,
+      "final_val_accuracy_min": 11.773532,
+      "full_time_max_s": 3226.001709,
+      "full_time_median_s": 104.702293,
+      "full_time_min_s": 72.019073,
+      "full_time_total_s": 41106.710861,
+      "observations": 12800
+    },
+    "credit-g": {
+      "complete": true,
+      "curve_index_first": 0,
+      "curve_index_last": 255,
+      "curves": 256,
+      "epochs": 50,
+      "final_val_accuracy_best": 73.873871,
+      "final_val_accuracy_max": 73.873871,
+      "final_val_accuracy_min": 31.981981,
+      "full_time_max_s": 497.239197,
+      "full_time_median_s": 46.879663,
+      "full_time_min_s": 36.933495,
+      "full_time_total_s": 19148.601589,
+      "observations": 12800
+    },
+    "phoneme": {
+      "complete": true,
+      "curve_index_first": 0,
+      "curve_index_last": 255,
+      "curves": 256,
+      "epochs": 50,
+      "final_val_accuracy_best": 79.414223,
+      "final_val_accuracy_max": 79.414223,
+      "final_val_accuracy_min": 28.786612,
+      "full_time_max_s": 510.038849,
+      "full_time_median_s": 50.931768,
+      "full_time_min_s": 42.993683,
+      "full_time_total_s": 20680.286049,
+      "observations": 12800
+    },
+    "segment": {
+      "complete": true,
+      "curve_index_first": 0,
+      "curve_index_last": 255,
+      "curves": 256,
+      "epochs": 50,
+      "final_val_accuracy_best": 86.105675,
+      "final_val_accuracy_max": 86.105675,
+      "final_val_accuracy_min": 6.65362,
+      "full_time_max_s": 517.154663,
+      "full_time_median_s": 48.635891,
+      "full_time_min_s": 40.719269,
+      "full_time_total_s": 19949.332203,
+      "observations": 12800
+    },
+    "vehicle": {
+      "complete": true,
+      "curve_index_first": 0,
+      "curve_index_last": 255,
+      "curves": 256,
+      "epochs": 50,
+      "final_val_accuracy_best": 76.595741,
+      "final_val_accuracy_max": 76.595741,
+      "final_val_accuracy_min": 11.170213,
+      "full_time_max_s": 508.231323,
+      "full_time_median_s": 46.093533,
+      "full_time_min_s": 39.361492,
+      "full_time_total_s": 19182.037823,
+      "observations": 12800
+    }
+  },
+  "pinned": {
+    "numpy": "2.5.5",
+    "optuna": "5.1.0",
+    "prunereplay": "0.1.0",
+    "python": "3.12.13"
+  },
+  "repo": "synetune/blackbox-repository",
+  "revision": "995af6f66f6036c038191cd9ee7e7ce844440922",
+  "selection_rule": "For each named task, take the first 256 curves in canonical LCBench configuration order that have finite validation accuracy and finite, positive, non-decreasing cumulative elapsed time at all 50 epochs.",
+  "task_names": [
+    "Australian",
+    "Fashion-MNIST",
+    "adult",
+    "credit-g",
+    "vehicle",
+    "segment",
+    "phoneme",
+    "bank-marketing"
+  ],
+  "tasks": 8
+}
